@@ -48,7 +48,7 @@ const Footer = () => {
 										<span>LinkedIn</span>
 									</a>
 									<a
-										href="https://www.instagram.com/adwoa_asantewaa_winifred/"
+										href="https://www.instagram.com/asantewinifred_/"
 										target="_blank"
 										rel="noopener noreferrer"
 										className="hover:text-pink-500 transition-colors duration-300 flex items-center gap-2"

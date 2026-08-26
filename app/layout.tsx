@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { DM_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 
-const dmsans = DM_Sans({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-
 export const metadata: Metadata = {
-  title: "Winifred Asante",
-  description: "Winifred Asante's Portfolio",  
+  title: "Winifred Asante | UX Engineer & Frontend Engineer who writes code",
+  description:
+    "UX Engineer & Frontend Engineer specializing in crafting engaging user experiences and responsive interfaces.",
   openGraph: {
     title: "Winifred Asante | Portfolio",
-    description: "Winifred Asante's Portfolio",
+    description: "UX Engineer & Frontend Engineer who writes code",
     url: "https://winifredasante.com",
     siteName: "Winifred Asante",
     images: [
       {
-        url: "https://winifredasante.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FWini2.cadc254a.jpg&w=3840&q=75",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Winifred Asante's Portfolio",
@@ -27,19 +27,6 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Winifred Asante | Portfolio",
-    description: "Winifred Asante's Portfolio", 
-    images: [
-      {
-        url: "https://winifredasante.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FWini2.cadc254a.jpg&w=3840&q=75",
-        width: 1200,
-        height: 630,
-        alt: "Winifred Asante's Portfolio",
-      },
-    ],}
-
 };
 
 export default function RootLayout({
@@ -50,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dmsans.variable} antialiased`}
+        className={`${inter.variable} font-sans antialiased bg-[#E6E9EF] text-[#1A1D23] selection:bg-[#1A1D23] selection:text-white`}
       >
         {children}
       </body>

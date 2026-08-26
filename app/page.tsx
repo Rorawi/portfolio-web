@@ -1,19 +1,20 @@
-"use client";
-
 import React from "react";
 import Hero from "../components/Hero";
-import MyTechStacks from "../components/MyTechStacks";
-import MyProjects from "../components/MyProjects";
+import Experience from "../components/Experience";
+import SelectWorks from "../components/SelectWorks";
+import MoreSection from "../components/MoreSection";
 import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+
 export default function Home() {
-	return (
-		<div className="">
-			{/* <ThemeProvider> */}
-			<Hero />
-			<MyTechStacks />
-			<MyProjects />
-			<Footer />
-			{/* </ThemeProvider> */}
-		</div>
-	);
+  return (
+    <main className="min-h-screen">
+      <Navbar />
+      <Hero />
+      <Experience />
+      <SelectWorks />
+      {/* <MoreSection /> */}
+      <Footer />
+    </main>
+  );
 }

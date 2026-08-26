@@ -1,16 +1,10 @@
 @import "tailwindcss";
 
-/* @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-} 
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #101010;
-    --foreground: #ededed;
-  }
-} */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #1a1d23;
+  --color-stone: #e6e9ef;
+}
 
 @layer base {
   *,
@@ -19,92 +13,103 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-      font-family: "DM Sans", sans-serif;
   }
 
-  /* For Firefox. */
-  * {
-      scrollbar-width: none;
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
-  /* For WebKit (Chrome & Safari). */
-  ::-webkit-scrollbar {
-      display: none;
+  /* Custom scrollbar for some sections if needed */
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding: 30px 0 0;
+@layer components {
+  .nav-dock {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0.5rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 100;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-item {
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #1a1d23;
+  }
+
+  .nav-item:hover {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-item.active {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .heading-xl {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin: 2rem 0;
+  }
+
+  .sticker-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  .sticker {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .sticker:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
 }
 
-
-.text-secondary {
-  color: #5f5f5f;
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-/* 
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-} */
-
-
-.swiper-button-next:after, 
-.swiper-button-prev:after,
-.swiper-rtl .swiper-button-prev:after ,
-.swiper-rtl .swiper-button-next:after {
-    content: '';
-    display: none;
-}
-
-.swiper-button-next::after,
-.swiper-button-prev::after {
-    top: initial !important;
-    bottom: 0;
-    width: initial !important;
-    height: initial !important;
-    background-color: var(--container-color);
-    border: 2px solid black;
-    border-radius: .5rem;
-    font-size: 1.5rem;
-    color: var(--first-color);
-}
-
-.swiper-button-prev {
-    left: calc(50% - 3rem)!important;
-    top: 430px!important;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-
-.swiper-button-next {
-    right: calc(50% - 3rem)!important;
-    top: 430px!important;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-
-
-@media  (max-width: 768px) {
-  .swiper-button-prev {
-    left: calc(50% - 3rem)!important;
-    top: 531px!important;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-
-.swiper-button-next {
-    right: calc(50% - 3rem)!important;
-    top: 531px!important;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-}
-
-.swiper-button-next, .swiper-rtl .swiper-button-prev {
-    left: auto;
-    right: calc(50% - 3rem);
-}
-.swiper-button-next::before {
-    right: calc(50% - 3rem);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

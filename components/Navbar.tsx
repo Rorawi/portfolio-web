@@ -1,121 +1,82 @@
 "use client";
 
-import {
-	FaGithub,
-	FaLinkedinIn,
-} from "react-icons/fa";
-import { SiGmail } from "react-icons/si";
-import { FiMenu, FiX } from "react-icons/fi";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import logo from "../components/images/Wini.png";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import logoBlack from "./images/wini-black.png";
-
-import { useState } from "react";
-import { useTheme } from "./ThemeProvider";
+import { FiMoreHorizontal } from "react-icons/fi";
 
 const Navbar = () => {
-	const theme = useTheme();
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
 
-	const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-	const closeMobileNav = () => setIsMobileNavOpen(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-	const toggleMobileNav = () => {
-		setIsMobileNavOpen(!isMobileNavOpen);
-	};
+  const navLinks = [
+    { name: "Work", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
+  ];
 
+  return (
+    <>
+      {/* Top Header Bar */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? "py-4" : "py-8"}`}
+      >
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+          <Link
+            href="/"
+            className="transition-transform hover:scale-105 active:scale-95"
+          >
+            <Image
+              src={logoBlack}
+              alt="Winifred Asante Logo"
+              width={60}
+              height={60}
+              className="w-12 h-auto"
+            />
+          </Link>
 
+          {/* Top right links (optional, some sites show them here too) */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-medium transition-colors hover:text-black/60 ${pathname === link.href ? "text-black" : "text-black/40"}`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </header>
 
-	return (
-		<div className="container mx-auto">
-			<div className="px-5 lg:px-20">
-		<header className="flex justify-between items-center bg-transparent py-4 relative z-50">
-			{theme.theme === 'dark' ? (
-				<Image src={logoBlack} alt="logo" width={100} height={100} />
-			) : (
-				<Image src={logo} alt="logo" width={100} height={100} />
-			)}
-			<FiMenu
-				id="menu-btn"
-				className="lg:hidden text-[30px] text-black cursor-pointer"
-				onClick={toggleMobileNav}
-			/>
-
-			<div className="hidden">
-				<div className="py-2 px-2 flex items-center justify-center gap-3 ms-8">
-					<div className="flex justify-center space-x-7">
-						<a href="#portfolio" className="font-poppin font-semibold">
-							Works
-						</a>
-						<a
-							href="/WinifredAsanteResume.pdf"
-							target="_blank"
-							rel="noopener noreferrer"
-						className="font-poppin font-semibold">
-							Resume
-						</a>
-					</div>
-				</div>
-			</div>
-
-			<div className="hidden lg:flex space-x-4">
-				<a
-					href="https://github.com/Rorawi"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:scale-105 transition-all duration-100"
-				>
-					<FaGithub className="text-black text-2xl" />
-				</a>
-				<a
-					href="https://www.linkedin.com/in/winifredasantewaaasante"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:scale-105 transition-all duration-100"
-				>
-					<FaLinkedinIn className="text-black text-2xl" />
-				</a>
-				<a
-					href="mailto:winifredasante15@gmail.com"
-					className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:scale-105 transition-all duration-100"
-				>
-					<SiGmail className="text-black text-2xl" />
-				</a>
-				{/* <a
-					className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:scale-105 transition-all duration-100"
-				>
-					{}
-					<HiOutlineSun className="text-black text-2xl" />
-					<HiOutlineMoon className="text-black text-2xl" />
-				</a> */}
-			</div>
-
-			{/* Mobile navigation */}
-			{isMobileNavOpen && (
-				<div className="fixed inset-0 bg-white flex flex-col items-center justify-center" onClick={closeMobileNav}>
-					<FiX
-						onClick={closeMobileNav}
-						className="absolute top-4 right-4 text-3xl text-black cursor-pointer"
-					/>
-					<a href="#portfolio" className="font-poppin font-semibold text-lg">Works</a>
-					<a href="#" target="_blank" className="font-poppin font-semibold text-lg">Resume</a>
-
-					<div className="flex space-x-4 mt-4">
-						<a href="https://github.com/Rorawi" target="_blank" rel="noopener noreferrer" className="text-2xl">
-							<FaGithub />
-						</a>
-						<a href="https://www.linkedin.com/in/winifredasantewaaasante" target="_blank" rel="noopener noreferrer" className="text-2xl">
-							<FaLinkedinIn />
-						</a>
-						<a href="mailto:winifredasante15@gmail.com" className="text-2xl">
-							<SiGmail />
-						</a>
-					</div>
-				</div>
-			)}
-		</header>
-		</div>
-		</div>
-	);
+      {/* Floating Bottom Dock */}
+      <nav className="nav-dock">
+        {navLinks.map((link) => (
+          <Link
+            key={link.name}
+            href={link.href}
+            className={`nav-item ${pathname === link.href ? "active bg-white shadow-sm" : ""}`}
+          >
+            {link.name} {link.name === "Work" && "/"}
+          </Link>
+        ))}
+        <button className="nav-item flex items-center justify-center p-2">
+          <FiMoreHorizontal size={20} />
+        </button>
+      </nav>
+    </>
+  );
 };
 
 export default Navbar;
